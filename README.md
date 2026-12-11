@@ -14,11 +14,13 @@ Without Nix, `mdbook serve` or `mdbook build` from the repository root.
 
 ## Publishing
 
-The tracker is served by GitHub Pages at https://puredarwin.org/tracker/ from the `gh-pages`
-branch, with no CI: `tools/publish.sh` builds it here and commits the HTML to that branch. Then
-push the `gh-pages` branch to the PureDarwin repository.
+Every push to `main` builds the tracker with Nix and publishes it to GitHub Pages at
+https://puredarwin.org/tracker/ (`.github/workflows/deploy.yml`). In the repository settings,
+Pages takes its source from GitHub Actions.
 
-In the repository settings, Pages deploys from the `gh-pages` branch, root folder.
+If Actions are ever unavailable, `tools/publish.sh` does the same by hand: it builds here and
+commits the HTML to the `gh-pages` branch. Push that branch and switch the Pages source to
+"Deploy from a branch", `gh-pages`, root folder.
 
 ## Adding or updating an item
 
