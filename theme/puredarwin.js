@@ -104,17 +104,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Same links as the landing page, in the same corner, so moving between the
-  // two halves of the site does not move the navigation.
+  // The tracker is a separate book: the site's links go to puredarwin.org, and
+  // Tracker comes back to this book's front page.
   const root = typeof path_to_root === "string" ? path_to_root : "";
+  const site = "https://puredarwin.org/";
   const links = [
-    ["Home", root + "index.html"],
-    ["Handbook", root + "handbook/_Handbook.html"],
-    ["News", root + "news/_News.html"],
-    ["Get it", root + "index.html#get-it"],
+    ["Home", site],
+    ["Handbook", site + "handbook/_Handbook.html"],
+    ["News", site + "news/_News.html"],
+    ["Roadmap", site + "handbook/roadmap.html"],
+    ["Tracker", root + "index.html"],
     ["Compatibility", "https://cdn.lab004.dev/compat/"],
     ["GitHub", "https://github.com/PureDarwin/PureDarwin"],
-    ["Archive", root + "archive/_Archive.html"],
   ];
 
   const buildLinkList = (id) => {
