@@ -12,6 +12,14 @@ tracker or project board.
 
 Without Nix, `mdbook serve` or `mdbook build` from the repository root.
 
+## Publishing
+
+The tracker is served by GitHub Pages at https://puredarwin.org/tracker/ from the `gh-pages`
+branch, with no CI: `tools/publish.sh` builds it here and commits the HTML to that branch. Then
+push the `gh-pages` branch to the PureDarwin repository.
+
+In the repository settings, Pages deploys from the `gh-pages` branch, root folder.
+
 ## Adding or updating an item
 
 Each release has one page under `src/releases/`. An item is a level 3 heading followed by

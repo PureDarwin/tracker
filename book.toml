@@ -3,6 +3,8 @@ title = "PureDarwin Tracker"
 language = "en"
 
 [output.html]
+# served at puredarwin.org/tracker/, the 404 page needs that to find its styles
+site-url = "/tracker/"
 fold = { enable = true, level = 0 }
 no-section-label = true
 additional-css = ["theme/puredarwin.css"]
