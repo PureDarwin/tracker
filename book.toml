@@ -1,0 +1,11 @@
+[book]
+title = "PureDarwin Tracker"
+language = "en"
+
+[output.html]
+fold = { enable = true, level = 0 }
+no-section-label = true
+additional-css = ["theme/puredarwin.css"]
+additional-js = ["theme/puredarwin.js"]
+default-theme = "light"
+preferred-dark-theme = "navy"
