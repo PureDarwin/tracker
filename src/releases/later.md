@@ -24,3 +24,24 @@ YouTube. Web Audio is off: WebKitGTK's Web Audio on Darwin wants Accelerate.
 JIT and WebAssembly on, x86_64 only. A two-line patch keeps an Apple private header out of the GTK
 build. Not built, booted or benchmarked yet. WebAssembly adds to the web process's attack surface,
 so WebKitGTK security updates matter more once this ships.
+
+### DNS and static IP addresses in Settings
+
+- **Area:** desktop
+- **Status:** planned
+- **Where:** Settings, Network
+- **Owner:** nobody yet
+
+Setting DNS servers and a static IP address, netmask and router for each interface from Settings,
+instead of only from the command line with `ipconfig` and `netsetup`.
+
+### Audit: what Settings can do that the command line can't, and the other way round
+
+- **Area:** desktop
+- **Status:** planned
+- **Where:** Settings, `wifiutil`, `ipconfig`, `netsetup`, `pdres` and the other system tools
+- **Owner:** nobody yet
+
+A list of every setting that can only be changed from the command line, or only from Settings, so
+that each one can be reached both ways or has a reason not to.
+
