@@ -74,3 +74,31 @@ page.
 - A full-screen catcher window behind the menus. Dropped before 2026.12: the menu closed at once,
   then a haze covered the screen, then the menu ended up below the catcher.
 - A popup grab at pop-up menu level. Dropped, see the 2026.12.1 entry.
+
+### riscv64 back on real hardware
+
+- **Area:** hardware
+- **Status:** proposal
+- **Where:** the riscv64 port (xnu, PDRiscvPlatformExpert, the riscv64 Mach-O toolchain and userland)
+- **Owner:** Vali
+
+The riscv64 port is substantial: the kernel, a platform expert, a Mach-O toolchain and userland up
+to Foundation and launchd, booting QEMU's `virt` board. Argon was planned but never happened, as
+arm64 and x86 took priority. Any board it targets has to be cheap and easy to get, and most riscv64
+boards stopped being either when memory prices shot up: with memory that expensive, makers built for
+arm64, the established platform with the larger market, and experimental hardware like riscv64 lost
+out. Two families still qualify:
+
+- **Sophgo SG2002 and SG2000** (T-Head C906): the most common riscv64 chips, on boards like the
+  Pine64 Oz64. Low RAM, T-Head's own page table memory attributes, and a pre-1.0 vector extension.
+  An SG2002 can also boot its Cortex-A53 instead, which gives an arm64 reference on the same board.
+  These chips have no display output to speak of. A board with a USB host port, like the Milk-V
+  Duo S, could drive a screen through an MS9133 USB display adapter, which PureDarwin already has a
+  driver for. That needs the board's USB host controller working first.
+- **StarFive JH7110** (SiFive U74): the VisionFive 2, Orange Pi RV, Milk-V Mars and STAR64 all use
+  it, so one port covers whichever is in stock. Standard memory types, Imagination BXE GPU.
+
+The first step is checking the port still builds and boots in QEMU. A JH7110 board, the Orange Pi
+RV 2GB at about 53 USD delivered, is only worth buying if that goes smoothly.
+
+**Tried:** nothing yet. The QEMU build and boot test is queued.
