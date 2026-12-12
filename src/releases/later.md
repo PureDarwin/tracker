@@ -87,20 +87,21 @@ Keep claiming a task separate from contributing a fix:
 
 - **Claiming** an entry, so it shows as yours and others leave it to you, needs an established
   contribution history.
-- **Contributing** needs nothing of the kind. Anyone can open a pull request with a fix, whether
-  or not the entry is claimed. A reviewer can take ownership of it upstream, adjusting it as needed,
-  when the idea is sound and the change is small enough to review and own properly. The
-  contributor then doesn't have to be able to defend every line. That is how nyg's MacBook Pro
-  fixes came in, starting with the 4K-sector disk fix in xnu-loader.
+- **Contributing** without owning the change is fine, as long as someone agrees to own it first: a
+  reviewer takes ownership upstream, adjusting it as needed, when the idea is sound and the change
+  is small enough to review and own properly. The contributor then doesn't have to be able to
+  defend every line. That is how nyg's MacBook Pro fixes came in, starting with the 4K-sector disk
+  fix in xnu-loader.
 
-Automated and AI-assisted pull requests are accepted within limits. Every change needs someone who
-owns it, the contributor or a reviewer, and the ownership rule above exists so that a flood of
-generated pull requests can't arrive with nobody able to review or stand behind them. So:
+AI disclosure is a description, not a yes or no. Every change needs someone who owns it, so a flood
+of generated pull requests can't arrive with nobody able to review or stand behind them:
 
-- Say that a pull request was generated or assisted, and be honest about how: roughly how much of
-  the change the AI wrote, and what you used it for (writing code, debugging, tests, commit
-  messages). A best estimate is fine. Using it only for commit messages or testing is fine too, it
-  just needs saying. Undisclosed automated pull requests aren't accepted.
-- Keep each one small enough for a person to review in full.
-- Large generated changes need an owner who has contributed before, or a reviewer who agrees to
-  own them, before they're reviewed.
+- Say roughly how much of the change an AI wrote, and what it was used for: implementation,
+  debugging, testing, commit messages. An estimate is fine. Using it for commits, testing or
+  debugging is fine, it just needs saying.
+- A pull request must never be generated in its entirety without permission asked beforehand. For
+  a first contribution, don't generate the pull request at all.
+- Comments and replies in the review should come from you, not a model.
+- Automated changes are acceptable in low volume, each small enough for a person to review in full.
+  Large ones need an owner before they're reviewed.
+- Undisclosed automated pull requests aren't accepted.
