@@ -163,7 +163,9 @@ Reading and writing NTFS disks, for dual boot and external drives. Apple publish
 The kernel driver (`kext/`, about 54,000 lines by Anton Altaparmakov and Apple) is dual licensed,
 3-clause BSD or GPL 2, so PureDarwin can take it under BSD. It has write code, but Apple's `mount`
 tool always mounts read-only, and the driver drops to read-only when a volume needs it. Write
-support was never reliable, so turning it on means testing it hard first, with a crash harness like
-ext4's. Leave out `newfs/`: it comes from ntfs-3g and points at a license file that isn't in the
+support was never reliable, so the plan is to improve the driver the way ext4 and APFS were: run
+its code in userspace against disk images with a test harness, check every image with a reference
+checker, and add NTFS to the crash harness (`tests/ext4-crash`), which loses and reorders writes
+that weren't flushed yet. Writes get turned on only once those pass. Leave out `newfs/`: it comes from ntfs-3g and points at a license file that isn't in the
 repository, so it's GPL. Formatting NTFS can wait or be written separately. macFUSE with ntfs-3g
 isn't an option: macFUSE's kernel extension is proprietary now and ntfs-3g is GPL.
