@@ -21,5 +21,10 @@ release if it isn't ready) or a **proposal** (not scheduled), and how far along 
 | [History](history.md) | What each release finished, and what was still in progress |
 | [Test Hardware](hardware.md) | The machines on the test bench and what each one checks |
 
+This list isn't complete. Work is added as it's found, during testing and from reports, and we try
+to keep it up to date. Deciding where a bug goes happens as it's found too: many are fine to wait
+for a maintenance release, but some can't. The ext4 stall Firefox exposed, where one app writing to
+a USB stick froze the whole desktop, became a 2026.12 blocker the day it was found.
+
 New work after the 2026.12 release candidate goes on the `unstable` branch, which merges into
 `main` once 2026.12 is tagged.
