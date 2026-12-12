@@ -45,3 +45,46 @@ instead of only from the command line with `ipconfig` and `netsetup`.
 A list of every setting that can only be changed from the command line, or only from Settings, so
 that each one can be reached both ways or has a reason not to.
 
+
+### airjitd's OpenGL backend on par with Vulkan
+
+- **Area:** graphics
+- **Status:** open, for anyone who wants it
+- **Where:** src/Tools/airjitd (the OpenGL executor), select.c
+- **Owner:** nobody yet
+
+airjitd runs Metal work on Vulkan first, the reference for performance and correctness, and on the
+CPU second. The OpenGL executor is behind on three counts, so since 2026.12 it runs only when forced
+with AIRJITD_OPENGL:
+
+- Correctness: some Metal work produces wrong results on it today. Those must be found and fixed
+  first, checked against Vulkan's output on the same Metal test suite and apps.
+- Features: it doesn't cover everything the Vulkan executor does. Fill in the missing Metal
+  features so the same apps and tests run on both.
+- Speed: only after the first two, measured against Vulkan and the CPU executor.
+
+This is real work, not a tuning pass. Once it matches Vulkan, it can be a fallback on hardware with
+OpenGL but no usable Vulkan, like older GPUs, and go back in the automatic order after Vulkan, above
+or below the CPU depending on the measurements.
+
+This task stands on its own: it doesn't wait for the Metal IR proposal below.
+
+### Proposal: a Metal-oriented IR for airjitd
+
+- **Area:** graphics
+- **Status:** proposal, long term
+- **Where:** src/Tools/airjitd, mslc
+- **Owner:** nobody yet
+
+A separate architectural project, much larger than the OpenGL parity task above and not a
+prerequisite for it. Our own Metal-oriented IR, not LLVM, would hold shader semantics, resource
+handling and lowering in one place, with Vulkan, OpenGL and possibly CPU backends lowering from it.
+That cuts duplicated work and makes new backends easier.
+
+The constraints:
+
+- No lowest common denominator. The IR must not flatten everything to what both Vulkan and OpenGL
+  can do. Each backend keeps access to its native capabilities and optimizations.
+- Vulkan is the reference implementation. It must not regress to accommodate OpenGL: same
+  correctness and the same speed or better, proven on the Metal test suite and apps before the
+  Vulkan path moves onto the IR.
