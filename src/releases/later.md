@@ -114,3 +114,16 @@ someone who stands behind it.
 - Keep automated changes few and small enough to review in full. Large ones need an owner before
   review.
 - Undisclosed automated pull requests aren't accepted.
+
+### Archive the old documentation by release
+
+- **Area:** docs
+- **Status:** planned
+- **Where:** the documentation site, `src/archive`
+- **Owner:** nobody yet
+
+All the documentation from PureDarwin's earlier years sits in one Archive section, because only a
+handful of the old pages still apply. Splitting it by the release each page describes (Xmas, 17.4,
+the Darwin 20 work) would make it clear which version a page is about. Most current pages change
+little between releases, so they keep version-specific notes inline instead of being copied per
+version. Hamish offered to work on this in July 2026, with a draft pull request for feedback.
