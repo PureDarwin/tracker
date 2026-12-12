@@ -91,10 +91,12 @@ Keep claiming a task separate from contributing a fix:
   reviewer takes ownership upstream, adjusting it as needed, when the idea is sound and the change
   is small enough to review and own properly. The contributor then doesn't have to be able to
   defend every line. That is how nyg's MacBook Pro fixes came in, starting with the 4K-sector disk
-  fix in xnu-loader.
+  fix in xnu-loader: nyg worked in a separate repository, asked first whether the pull requests
+  would be welcome, and asked in the issue whether an agent-driven pull request was okay.
 
-AI disclosure is a description, not a yes or no. Every change needs someone who owns it, so a flood
-of generated pull requests can't arrive with nobody able to review or stand behind them:
+This isn't against AI. It's accountability, with explicit limits on automation. AI disclosure is a
+description, not a yes or no. Every change needs someone who owns it, so a flood of generated pull
+requests can't arrive with nobody able to review or stand behind them:
 
 - Say roughly how much of the change an AI wrote, and what it was used for: implementation,
   debugging, testing, commit messages. An estimate is fine. Using it for commits, testing or
