@@ -92,4 +92,20 @@ The order:
 4. A JH7110 board, the Orange Pi RV 2GB at about 53 USD delivered, is only worth buying if the build
    goes smoothly.
 
-**Tried:** nothing yet. The QEMU build and boot test is queued.
+**Tried:**
+
+- The build check, December 2026. The toolchain, compiler-rt and the kernel still built. Everything
+  else failed only on things added after the port was last tested in September, all fixed in
+  `63deab233`, `0abd244eb` and `d1a41552c`: corecrypto had no riscv64 entry in its architecture
+  tables, the riscv64 libSystem build didn't supply five exports added since, `ldid` aborts on
+  riscv64 binaries when signing, CoreFoundation linked an x86_64 stub of Foundation, and the riscv64
+  userland target list was missing eight tools. The whole image now builds.
+- Booting it in QEMU. The kernel boots, mounts the ext4 root and starts launchd, which then dies of
+  a stack overflow (SIGSEGV) before printing its startup banner, so the kernel panics. QEMU's
+  execution log shows launchd recursing through `job_dispatch`, with the root XPC role and sandbox
+  check code added on December 9 (`d43643af3`) active just before. launchd's static functions have
+  no symbols, so the function names around it are approximate. Next: build a riscv64 launchd with
+  those checks turned off to confirm.
+- With timing shifted, for example under a debugger, the kernel can also panic in early boot:
+  `prng_random.c:334`, the random number setup running on CPU 1 instead of the boot CPU. An SMP
+  race, separate from the launchd crash. One CPU avoids it for now.
