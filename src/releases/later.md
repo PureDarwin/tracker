@@ -1,6 +1,6 @@
 # Later
 
-Work with no release yet, in priority order. All of it happens on the `unstable` branch.
+Work with no release yet, in priority order. All of it happens on `main`.
 
 ### Video in Web, decoded on the CPU
 
