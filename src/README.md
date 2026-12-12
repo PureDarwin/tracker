@@ -12,6 +12,7 @@ one.
 | --- | --- |
 | [2026.12](releases/2026.12.md) | The release being finished, and what still blocks it |
 | [2026.12.1](releases/2026.12.1.md) | The first maintenance release |
+| [2026.12.2](releases/2026.12.2.md) | The second maintenance release |
 | [Maintenance Releases](releases/maintenance.md) | Fixes planned for a 2026.12 maintenance release, not yet a specific one |
 | [2027.1](releases/2027.1.md) | The next monthly release |
 | [Later](releases/later.md) | Work with no release yet, in priority order |
