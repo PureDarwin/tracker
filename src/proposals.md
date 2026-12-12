@@ -107,6 +107,7 @@ The order:
   exported as `_stat` and calls the real `stat`. On x86_64 the real one has another name, but on
   riscv64 it is `_stat` too, so the wrapper replaced it and recursed. With the wrapper built only
   on x86_64 (`e8827343e`), riscv64 boots to a root shell in QEMU again, as it did in September.
-- With timing shifted, for example under a debugger, the kernel can also panic in early boot:
-  `prng_random.c:334`, the random number setup running on CPU 1 instead of the boot CPU. An SMP
-  race, separate from the launchd crash. One CPU avoids it for now.
+- Under a debugger, the kernel once panicked in early boot on `prng_random.c:334`, the random
+  number setup running off the boot CPU. Three normal boots with two CPUs all reached the shell,
+  with the PRNG set up before the second CPU starts, as the code requires. It only showed up under
+  the debugger, so riscv64 runs with two CPUs as before.
