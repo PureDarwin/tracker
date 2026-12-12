@@ -4,11 +4,11 @@ Every entry has a **Status** line in two parts: how firmly it's promised, then h
 
 ## How firmly it's promised
 
-| Word | Meaning |
+| Status | Release obligation |
 | --- | --- |
-| **committed** | Will be fixed for that release. The release waits for it. |
-| **planned** | Meant for that release, and worked on for it. If it isn't ready, it moves to the next one. |
-| **proposal** | An idea, not scheduled. Lives on the [Proposals](proposals.md) page until someone takes it on and it becomes planned. |
+| **committed** | Blocks the release |
+| **planned** | Can move to a later release |
+| **proposal** | No scheduled release, see [Proposals and Ideas](proposals.md) |
 
 ## How far along it is
 
@@ -21,8 +21,9 @@ Every entry has a **Status** line in two parts: how firmly it's promised, then h
 | **waiting for testers** | Needs hardware we don't have on the bench. |
 | **done** | Fixed and tested. Moves to the [History](history.md) page with the release it shipped in. |
 
-So `committed, merged` is a release blocker whose fix only needs testing, and `planned, investigating`
-is work meant for that release whose cause isn't found yet.
+The two parts combine, so the same progress can mean different things: `committed, merged` is a
+fix on `main` that the release waits on until it's tested, while `planned, merged` is a fix on
+`main` that moves to the next release if testing isn't done in time.
 
 ## What was tried
 
