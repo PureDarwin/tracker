@@ -69,6 +69,22 @@ or below the CPU depending on the measurements.
 
 This task stands on its own: it doesn't wait for the [Metal IR proposal](../proposals.md).
 
+### Screen streaming and remote control, for test automation
+
+- **Area:** testing
+- **Status:** planned
+- **Where:** nothing yet, likely the compositor (neuswc) plus a small service
+- **Owner:** nobody yet
+
+Stream a PureDarwin machine's screen over the network and control it remotely, keyboard and mouse,
+so hardware tests can be scripted instead of needing someone at the machine. Today a hardware test
+means someone watching the screen and clicking, with phone photos and videos or HDMI capture cards
+on the test hosts, and the VM tooling doesn't reach real hardware. The test bench is large and
+testing takes a long time even with the rest automated.
+
+It needs to work from the compositor, so it sees exactly what the screen shows, with input injected
+the same way a real keyboard and mouse arrive, and to be off unless explicitly enabled.
+
 ### CONTRIBUTING: point new contributors at the tracker
 
 - **Area:** docs
