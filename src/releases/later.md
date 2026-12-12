@@ -68,3 +68,17 @@ OpenGL but no usable Vulkan, like older GPUs, and go back in the automatic order
 or below the CPU depending on the measurements.
 
 This task stands on its own: it doesn't wait for the [Metal IR proposal](../proposals.md).
+
+### CONTRIBUTING: point new contributors at the tracker
+
+- **Area:** docs
+- **Status:** planned
+- **Where:** CONTRIBUTING.md in the PureDarwin repository, the documentation site
+- **Owner:** Vali
+
+The tracker is now the project's policy for what's committed, planned or a proposal, with what was
+tried for each. CONTRIBUTING should say so: before starting something, check the tracker and the
+[Proposals and Ideas](../proposals.md) page for an entry, including the approaches already tried and
+why they failed. Someone who has contributed before can claim an entry in their pull request. And
+Nix packaging is no longer the only place to start: small drivers and the built-in apps have plenty
+of approachable work, and most of what PureDarwin needs is already packaged.
