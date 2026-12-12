@@ -156,11 +156,14 @@ license gets checked first. Suggested by Dio.
 
 - **Area:** filesystems
 - **Status:** proposal
-- **Where:** a new filesystem kext, or a userspace driver
+- **Where:** Apple's NTFS kext ([apple-oss-distributions/ntfs](https://github.com/apple-oss-distributions/ntfs), `ntfs-168`)
 - **Owner:** nobody yet
 
-Reading and writing NTFS disks, for dual boot and external drives. Apple's own NTFS driver is
-read-only and its write support was never reliable. macFUSE's kernel extension is proprietary now,
-so macFUSE with ntfs-3g isn't an option, and ntfs-3g is GPL, which rules it out for PureDarwin's
-own code. This needs a clean-room driver, written from public NTFS documentation, in the kernel
-like ext4 or in userspace with a test harness like APFS.
+Reading and writing NTFS disks, for dual boot and external drives. Apple publishes its NTFS driver.
+The kernel driver (`kext/`, about 54,000 lines by Anton Altaparmakov and Apple) is dual licensed,
+3-clause BSD or GPL 2, so PureDarwin can take it under BSD. It has write code, but Apple's `mount`
+tool always mounts read-only, and the driver drops to read-only when a volume needs it. Write
+support was never reliable, so turning it on means testing it hard first, with a crash harness like
+ext4's. Leave out `newfs/`: it comes from ntfs-3g and points at a license file that isn't in the
+repository, so it's GPL. Formatting NTFS can wait or be written separately. macFUSE with ntfs-3g
+isn't an option: macFUSE's kernel extension is proprietary now and ntfs-3g is GPL.
