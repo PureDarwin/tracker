@@ -127,3 +127,40 @@ handful of the old pages still apply. Splitting it by the release each page desc
 the Darwin 20 work) would make it clear which version a page is about. Most current pages change
 little between releases, so they keep version-specific notes inline instead of being copied per
 version. Hamish offered to work on this in July 2026, with a draft pull request for feedback.
+
+### Atheros Wi-Fi
+
+- **Area:** hardware, Wi-Fi
+- **Status:** proposal
+- **Where:** a new `PDFBSDath` on `PDFreeBSDKPI`, later ath10k and newer on `PDLinuxKPI`
+- **Owner:** nobody yet
+
+PureDarwin has no driver for Atheros cards. For the older ones, FreeBSD's `ath` driver is
+permissively licensed and needs no proprietary firmware, so it can be ported the same way as `iwn`,
+`rtwn` and `run`. The newer chips (ath10k, ath11k and later) need the Linux driver through
+`PDLinuxKPI`, the way `iwlwifi` and `rtw89` work. Each driver's license gets checked before porting.
+Suggested by Dio.
+
+### Realtek rtw88 Wi-Fi
+
+- **Area:** hardware, Wi-Fi
+- **Status:** proposal
+- **Where:** a new `PDFBSDrtw88` on `PDLinuxKPI`, next to `PDFBSDrtw89`
+- **Owner:** nobody yet
+
+Realtek's rtw88 cards (RTL8822B/C, RTL8821C, RTL8723D and others) have no driver. `rtw89` already
+runs through `PDLinuxKPI`, and rtw88 works the same way, so it can follow the same port. Its
+license gets checked first. Suggested by Dio.
+
+### NTFS read and write
+
+- **Area:** filesystems
+- **Status:** proposal
+- **Where:** a new filesystem kext, or a userspace driver
+- **Owner:** nobody yet
+
+Reading and writing NTFS disks, for dual boot and external drives. Apple's own NTFS driver is
+read-only and its write support was never reliable. macFUSE's kernel extension is proprietary now,
+so macFUSE with ntfs-3g isn't an option, and ntfs-3g is GPL, which rules it out for PureDarwin's
+own code. This needs a clean-room driver, written from public NTFS documentation, in the kernel
+like ext4 or in userspace with a test harness like APFS.
