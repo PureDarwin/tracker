@@ -88,7 +88,17 @@ Keep claiming a task separate from contributing a fix:
 - **Claiming** an entry, so it shows as yours and others leave it to you, needs an established
   contribution history.
 - **Contributing** needs nothing of the kind. Anyone can open a pull request with a fix, whether
-  or not the entry is claimed. A maintainer reviews it and, if it makes sense, takes responsibility
-  for it upstream, adjusting it as needed, so the contributor doesn't have to be able to defend
-  every line. That is how nyg's MacBook Pro fixes came in, starting with the 4K-sector disk fix in
-  xnu-loader.
+  or not the entry is claimed. A reviewer can take ownership of it upstream, adjusting it as needed,
+  when the idea is sound and the change is small enough to review and own properly. The
+  contributor then doesn't have to be able to defend every line. That is how nyg's MacBook Pro
+  fixes came in, starting with the 4K-sector disk fix in xnu-loader.
+
+Automated and AI-assisted pull requests are accepted within limits. Every change needs someone who
+owns it, the contributor or a reviewer, and the ownership rule above exists so that a flood of
+generated pull requests can't arrive with nobody able to review or stand behind them. So:
+
+- Say that a pull request was generated or assisted. Undisclosed automated pull requests aren't
+  accepted.
+- Keep each one small enough for a person to review in full.
+- Large generated changes need an owner who has contributed before, or a reviewer who agrees to
+  own them, before they're reviewed.
