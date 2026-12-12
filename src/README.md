@@ -26,5 +26,9 @@ to keep it up to date. Deciding where a bug goes happens as it's found too: many
 for a maintenance release, but some can't. The ext4 stall Firefox exposed, where one app writing to
 a USB stick froze the whole desktop, became a 2026.12 blocker the day it was found.
 
+That isn't scope creep. Scope creep is optional work growing a release. A showstopper found late
+changes what counts as a releasable system, so the release waits for it. Optional work found late
+goes on a later release page instead.
+
 New work after the 2026.12 release candidate goes on the `unstable` branch, which merges into
 `main` once 2026.12 is tagged.
