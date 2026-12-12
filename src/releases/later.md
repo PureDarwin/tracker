@@ -97,8 +97,10 @@ Automated and AI-assisted pull requests are accepted within limits. Every change
 owns it, the contributor or a reviewer, and the ownership rule above exists so that a flood of
 generated pull requests can't arrive with nobody able to review or stand behind them. So:
 
-- Say that a pull request was generated or assisted. Undisclosed automated pull requests aren't
-  accepted.
+- Say that a pull request was generated or assisted, and be honest about how: roughly how much of
+  the change the AI wrote, and what you used it for (writing code, debugging, tests, commit
+  messages). A best estimate is fine. Using it only for commit messages or testing is fine too, it
+  just needs saying. Undisclosed automated pull requests aren't accepted.
 - Keep each one small enough for a person to review in full.
 - Large generated changes need an owner who has contributed before, or a reviewer who agrees to
   own them, before they're reviewed.
