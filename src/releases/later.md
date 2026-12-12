@@ -85,41 +85,35 @@ testing takes a long time even with the rest automated.
 It needs to work from the compositor, so it sees exactly what the screen shows, with input injected
 the same way a real keyboard and mouse arrive, and to be off unless explicitly enabled.
 
-### CONTRIBUTING: point new contributors at the tracker
+### Update CONTRIBUTING
 
 - **Area:** docs
 - **Status:** planned
-- **Where:** CONTRIBUTING.md in the PureDarwin repository, the documentation site
+- **Where:** CONTRIBUTING.md, the documentation site
 - **Owner:** Vali
 
-The tracker is now the project's policy for what's committed, planned or a proposal, with what was
-tried for each. CONTRIBUTING should say so: before starting something, check the tracker and the
-[Proposals and Ideas](../proposals.md) page for an entry, including the approaches already tried and
-why they failed. And Nix packaging is no longer the only place to start: small drivers and the
-built-in apps have plenty of approachable work, and most of what PureDarwin needs is already
-packaged.
+CONTRIBUTING predates this tracker and the newer rules for pull requests. It should cover:
 
-Keep claiming a task separate from contributing a fix:
+**Where to start.** Check this tracker and [Proposals and Ideas](../proposals.md) before starting
+on something. An entry may already exist, with approaches that were tried and why they failed. Nix
+packaging isn't the only way in anymore: most of what PureDarwin needs is packaged, and small
+drivers and the built-in apps have plenty of approachable work.
 
-- **Claiming** an entry, so it shows as yours and others leave it to you, needs an established
-  contribution history.
-- **Contributing** without owning the change is fine, as long as someone agrees to own it first: a
-  reviewer takes ownership upstream, adjusting it as needed, when the idea is sound and the change
-  is small enough to review and own properly. The contributor then doesn't have to be able to
-  defend every line. That is how nyg's MacBook Pro fixes came in, starting with the 4K-sector disk
-  fix in xnu-loader: nyg worked in a separate repository, asked first whether the pull requests
-  would be welcome, and asked in the issue whether an agent-driven pull request was okay.
+**Claiming and contributing.** Claiming an entry, so others leave it to you, needs an established
+contribution history. Anyone can contribute a fix without claiming anything, as long as someone
+agrees to own the change first. For a sound, small change a reviewer can take that ownership and
+adjust it as needed, so the contributor doesn't have to defend every line. nyg's MacBook Pro fixes
+came in this way: nyg asked first whether pull requests were welcome, worked in a separate
+repository, and asked in the issue whether an agent-driven pull request was okay.
 
-This isn't against AI. It's accountability, with explicit limits on automation. AI disclosure is a
-description, not a yes or no. Every change needs someone who owns it, so a flood of generated pull
-requests can't arrive with nobody able to review or stand behind them:
+**AI-assisted work.** PureDarwin isn't against AI, it asks for accountability. Every change needs
+someone who stands behind it.
 
-- Say roughly how much of the change an AI wrote, and what it was used for: implementation,
-  debugging, testing, commit messages. An estimate is fine. Using it for commits, testing or
-  debugging is fine, it just needs saying.
-- A pull request must never be generated in its entirety without permission asked beforehand. For
-  a first contribution, don't generate the pull request at all.
-- Comments and replies in the review should come from you, not a model.
-- Automated changes are acceptable in low volume, each small enough for a person to review in full.
-  Large ones need an owner before they're reviewed.
+- Say roughly how much of the change an AI wrote and what it was used for: implementation,
+  debugging, testing or commit messages. An estimate is fine.
+- Don't submit a fully generated pull request without asking first. For a first contribution,
+  don't generate it at all.
+- Write review comments and replies yourself.
+- Keep automated changes few and small enough to review in full. Large ones need an owner before
+  review.
 - Undisclosed automated pull requests aren't accepted.
