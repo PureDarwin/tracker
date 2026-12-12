@@ -5,7 +5,7 @@ Work with no release yet, in priority order. All of it happens on the `unstable`
 ### Video in Web, decoded on the CPU
 
 - **Area:** browser
-- **Status:** in progress, first priority
+- **Status:** planned, in progress, first priority
 - **Where:** branches `media` (16 commits), `media-audio` (8), `media-codecs` (10)
 - **Owner:** Vali, agent-assisted
 
@@ -17,7 +17,7 @@ YouTube. Web Audio is off: WebKitGTK's Web Audio on Darwin wants Accelerate.
 ### The JavaScript JIT in Web
 
 - **Area:** browser
-- **Status:** in progress
+- **Status:** planned, in progress
 - **Where:** a local worktree, not pushed yet
 - **Owner:** Vali, agent-assisted
 
@@ -49,7 +49,7 @@ that each one can be reached both ways or has a reason not to.
 ### airjitd's OpenGL backend on par with Vulkan
 
 - **Area:** graphics
-- **Status:** open, for anyone who wants it
+- **Status:** planned, open to anyone who wants it
 - **Where:** src/Tools/airjitd (the OpenGL executor), select.c
 - **Owner:** nobody yet
 
@@ -67,24 +67,4 @@ This is real work, not a tuning pass. Once it matches Vulkan, it can be a fallba
 OpenGL but no usable Vulkan, like older GPUs, and go back in the automatic order after Vulkan, above
 or below the CPU depending on the measurements.
 
-This task stands on its own: it doesn't wait for the Metal IR proposal below.
-
-### Proposal: a Metal-oriented IR for airjitd
-
-- **Area:** graphics
-- **Status:** proposal, long term
-- **Where:** src/Tools/airjitd, mslc
-- **Owner:** nobody yet
-
-A separate architectural project, much larger than the OpenGL parity task above and not a
-prerequisite for it. Our own Metal-oriented IR, not LLVM, would hold shader semantics, resource
-handling and lowering in one place, with Vulkan, OpenGL and possibly CPU backends lowering from it.
-That cuts duplicated work and makes new backends easier.
-
-The constraints:
-
-- No lowest common denominator. The IR must not flatten everything to what both Vulkan and OpenGL
-  can do. Each backend keeps access to its native capabilities and optimizations.
-- Vulkan is the reference implementation. It must not regress to accommodate OpenGL: same
-  correctness and the same speed or better, proven on the Metal test suite and apps before the
-  Vulkan path moves onto the IR.
+This task stands on its own: it doesn't wait for the [Metal IR proposal](../proposals.md).

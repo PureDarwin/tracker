@@ -4,9 +4,10 @@ What's planned for which release, what blocks the next one, and where each piece
 The [roadmap](https://puredarwin.org/handbook/roadmap.html) in the documentation says where
 PureDarwin is going. This tracker is the working list behind it.
 
-Releases come monthly, with maintenance releases in between when there are fixes to ship. Plans
-aren't promises: something ships in a release when it works, and otherwise it moves to the next
-one.
+Releases come monthly, with maintenance releases in between when there are fixes to ship. Each
+entry says whether it is **committed** (the release waits for it), **planned** (it moves to the next
+release if it isn't ready) or a **proposal** (not scheduled), and how far along it is. See
+[How to read an entry](statuses.md).
 
 | Page | What's on it |
 | --- | --- |
@@ -16,6 +17,8 @@ one.
 | [Maintenance Releases](releases/maintenance.md) | Fixes planned for a 2026.12 maintenance release, not yet a specific one |
 | [2027.1](releases/2027.1.md) | The next monthly release |
 | [Later](releases/later.md) | Work with no release yet, in priority order |
+| [Proposals and Ideas](proposals.md) | Ideas not scheduled yet, with the approaches already tried |
+| [History](history.md) | What each release finished, and what was still in progress |
 | [Test Hardware](hardware.md) | The machines on the test bench and what each one checks |
 
 New work after the 2026.12 release candidate goes on the `unstable` branch, which merges into

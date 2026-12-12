@@ -51,7 +51,7 @@ real fix is a periodic queue per endpoint that isn't waited on synchronously.
 ### NVIDIA 580 driver on GeForce cards
 
 - **Area:** graphics
-- **Status:** waiting for testers
+- **Status:** planned, waiting for testers
 - **Where:** issue #241
 - **Owner:** tacogenius (GTX 1070), Vali (V100)
 
