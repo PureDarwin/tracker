@@ -21,23 +21,24 @@ release if it isn't ready) or a **proposal** (not scheduled), and how far along 
 | [History](history.md) | What each release finished, and what was still in progress |
 | [Test Hardware](hardware.md) | The machines on the test bench and what each one checks |
 
-This list isn't complete. Work is added as it's found, during testing and from reports, and we try
-to keep it up to date. Deciding where a bug goes happens as it's found too: many are fine to wait
-for a maintenance release, but some can't. The ext4 stall Firefox exposed, where one app writing to
-a USB stick froze the whole desktop, became a 2026.12 blocker the day it was found.
+## Keeping this list
+
+The list isn't complete. Work is added as it's found, in testing and from reports, and we try to
+keep it current. Each bug gets its place when it's found: most can wait for a maintenance release,
+but a showstopper can't. The ext4 stall Firefox exposed, one app writing to a USB stick freezing the
+whole desktop, became a 2026.12 blocker the day it was found.
 
 That isn't scope creep. Scope creep is optional work growing a release. A showstopper found late
 changes what counts as a releasable system, so the release waits for it. Optional work found late
 goes on a later release page instead.
 
-New work after the 2026.12 release candidate goes on the `unstable` branch, which merges into
-`main` once 2026.12 is tagged.
+## Branches and older releases
 
-The `unstable` branch doesn't follow the tracker the same way: it takes whatever works. A release is
-cut by pinning it to a commit on `unstable`, then cherry-picking what else makes sense, so the
-tracker says what a release is meant to contain rather than mirroring the branch.
+New work after the 2026.12 release candidate goes on the `unstable` branch, which merges into `main`
+once 2026.12 is tagged. `unstable` takes whatever works. A release is cut by pinning a commit on
+`unstable` and cherry-picking what else makes sense, so the tracker says what a release is meant to
+contain, not what the branch holds.
 
-Old releases aren't maintained. Releases are tagged where possible and where it makes sense, but
-fixes, security fixes included, aren't backported to earlier versions: the fix is to update to the
-newest release. There aren't enough core maintainers to review and backport fixes into older
-releases and keep that going.
+Old releases aren't maintained. Releases are tagged where it makes sense, but fixes, security fixes
+included, aren't backported: the fix is to update to the newest release. There aren't enough core
+maintainers to review and backport into older releases and keep it up.

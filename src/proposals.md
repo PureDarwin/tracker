@@ -59,22 +59,6 @@ the way the TK1 runs it on armv7.
 - System mode with a smaller memory footprint: being worked on. The TK1's 1 GB snapshot doesn't fit
   in 256 MB.
 
-### Clicking the desktop closes open menus
-
-- **Area:** desktop
-- **Status:** planned for 2026.12.1, needs a design
-- **Where:** MenuBar, WindowServer, neuswc
-- **Owner:** nobody yet
-
-Listed here for its tried approaches. The entry itself is on the [2026.12.1](releases/2026.12.1.md)
-page.
-
-**Tried:**
-
-- A full-screen catcher window behind the menus. Dropped before 2026.12: the menu closed at once,
-  then a haze covered the screen, then the menu ended up below the catcher.
-- A popup grab at pop-up menu level. Dropped, see the 2026.12.1 entry.
-
 ### riscv64 back on real hardware
 
 - **Area:** hardware
