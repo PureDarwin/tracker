@@ -79,6 +79,16 @@ This task stands on its own: it doesn't wait for the [Metal IR proposal](../prop
 The tracker is now the project's policy for what's committed, planned or a proposal, with what was
 tried for each. CONTRIBUTING should say so: before starting something, check the tracker and the
 [Proposals and Ideas](../proposals.md) page for an entry, including the approaches already tried and
-why they failed. Someone who has contributed before can claim an entry in their pull request. And
-Nix packaging is no longer the only place to start: small drivers and the built-in apps have plenty
-of approachable work, and most of what PureDarwin needs is already packaged.
+why they failed. And Nix packaging is no longer the only place to start: small drivers and the
+built-in apps have plenty of approachable work, and most of what PureDarwin needs is already
+packaged.
+
+Keep claiming a task separate from contributing a fix:
+
+- **Claiming** an entry, so it shows as yours and others leave it to you, needs an established
+  contribution history.
+- **Contributing** needs nothing of the kind. Anyone can open a pull request with a fix, whether
+  or not the entry is claimed. A maintainer reviews it and, if it makes sense, takes responsibility
+  for it upstream, adjusting it as needed, so the contributor doesn't have to be able to defend
+  every line. That is how nyg's MacBook Pro fixes came in, starting with the 4K-sector disk fix in
+  xnu-loader.
