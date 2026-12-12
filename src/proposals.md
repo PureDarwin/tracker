@@ -101,11 +101,12 @@ The order:
   riscv64 binaries when signing, CoreFoundation linked an x86_64 stub of Foundation, and the riscv64
   userland target list was missing eight tools. The whole image now builds.
 - Booting it in QEMU. The kernel boots, mounts the ext4 root and starts launchd, which then dies of
-  a stack overflow (SIGSEGV) before printing its startup banner, so the kernel panics. QEMU's
-  execution log shows launchd recursing through `job_dispatch`, with the root XPC role and sandbox
-  check code added on December 9 (`d43643af3`) active just before. launchd's static functions have
-  no symbols, so the function names around it are approximate. Next: build a riscv64 launchd with
-  those checks turned off to confirm.
+  a stack overflow (SIGSEGV) before printing its startup banner, so the kernel panics. The overflow
+  hits in `job_dispatch`, and most of the code running just before it is outside launchd, in the
+  system libraries, so launchd's own symbols can't name the cycle. An earlier reading blamed the
+  December 9 root XPC checks, which was wrong: those run only when a message arrives. Next: read
+  the return addresses off the overflowed stack, with a debugger stopped at the fault or a kernel
+  backtrace of PID 1's crash.
 - With timing shifted, for example under a debugger, the kernel can also panic in early boot:
   `prng_random.c:334`, the random number setup running on CPU 1 instead of the boot CPU. An SMP
   race, separate from the launchd crash. One CPU avoids it for now.
