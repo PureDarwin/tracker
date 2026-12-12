@@ -53,21 +53,18 @@ that each one can be reached both ways or has a reason not to.
 - **Where:** src/Tools/airjitd (the OpenGL executor), select.c
 - **Owner:** nobody yet
 
-airjitd runs Metal work on Vulkan first, the reference for performance and correctness, and on the
-CPU second. The OpenGL executor is behind on three counts, so since 2026.12 it runs only when forced
-with AIRJITD_OPENGL:
+airjitd runs Metal work on Vulkan first, the reference for performance and correctness, then on the
+CPU. Since 2026.12 the OpenGL executor runs only when forced with `AIRJITD_OPENGL`, because it's
+behind in three ways, to be fixed in this order:
 
-- Correctness: some Metal work produces wrong results on it today. Those must be found and fixed
-  first, checked against Vulkan's output on the same Metal test suite and apps.
-- Features: it doesn't cover everything the Vulkan executor does. Fill in the missing Metal
-  features so the same apps and tests run on both.
-- Speed: only after the first two, measured against Vulkan and the CPU executor.
+1. Correctness: some Metal work gives wrong results on it. Compare against Vulkan's output on the
+   same Metal tests and apps.
+2. Features: it doesn't cover everything the Vulkan executor does.
+3. Speed, measured against Vulkan and the CPU executor.
 
-This is real work, not a tuning pass. Once it matches Vulkan, it can be a fallback on hardware with
-OpenGL but no usable Vulkan, like older GPUs, and go back in the automatic order after Vulkan, above
-or below the CPU depending on the measurements.
-
-This task stands on its own: it doesn't wait for the [Metal IR proposal](../proposals.md).
+Once it matches Vulkan it becomes a real fallback for GPUs with OpenGL but no usable Vulkan, and
+goes back into the automatic order after Vulkan. It doesn't depend on the
+[Metal IR proposal](../proposals.md).
 
 ### Screen streaming and remote control, for test automation
 
