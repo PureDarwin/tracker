@@ -98,7 +98,14 @@ out. Two families still qualify:
 - **StarFive JH7110** (SiFive U74): the VisionFive 2, Orange Pi RV, Milk-V Mars and STAR64 all use
   it, so one port covers whichever is in stock. Standard memory types, Imagination BXE GPU.
 
-The first step is checking the port still builds and boots in QEMU. A JH7110 board, the Orange Pi
-RV 2GB at about 53 USD delivered, is only worth buying if that goes smoothly.
+The order:
+
+1. Check the port still builds. If it does, see whether it boots in QEMU, and if not, estimate how
+   long it would take to get there.
+2. The SG2002 is the first hardware port, since one is already on the bench.
+3. QEMU's `virt` board stays as the baseline: once Argon runs there, it's the reference to compare
+   real boards against.
+4. A JH7110 board, the Orange Pi RV 2GB at about 53 USD delivered, is only worth buying if the build
+   goes smoothly.
 
 **Tried:** nothing yet. The QEMU build and boot test is queued.
