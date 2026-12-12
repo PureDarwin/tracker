@@ -32,3 +32,12 @@ goes on a later release page instead.
 
 New work after the 2026.12 release candidate goes on the `unstable` branch, which merges into
 `main` once 2026.12 is tagged.
+
+The `unstable` branch doesn't follow the tracker the same way: it takes whatever works. A release is
+cut by pinning it to a commit on `unstable`, then cherry-picking what else makes sense, so the
+tracker says what a release is meant to contain rather than mirroring the branch.
+
+Old releases aren't maintained. Releases are tagged where possible and where it makes sense, but
+fixes, security fixes included, aren't backported to earlier versions: the fix is to update to the
+newest release. There aren't enough core maintainers to review and backport fixes into older
+releases and keep that going.
