@@ -152,6 +152,19 @@ Realtek's rtw88 cards (RTL8822B/C, RTL8821C, RTL8723D and others) have no driver
 runs through `PDLinuxKPI`, and rtw88 works the same way, so it can follow the same port. Its
 license gets checked first. Suggested by Dio.
 
+### Aquantia / Marvell AQtion Ethernet
+
+- **Area:** hardware, networking
+- **Status:** proposal
+- **Where:** a new `PDFBSDaq` on `PDFreeBSDKPI`, next to `PDFBSDix`
+- **Owner:** nobody yet
+
+Aquantia (now Marvell) AQtion 2.5, 5 and 10 Gb Ethernet (AQC107, AQC111, AQC113 and others, common on
+recent desktop boards and in Thunderbolt adapters) has no driver. FreeBSD's `aq(4)` saw new work in
+2026Q3 (https://www.freebsd.org/status/report-2026-07-2026-09/aq/) and can be ported the same way as
+`ix`. Its license and whether it needs firmware loaded from the host get checked before porting.
+Suggested by Irate Phantasm.
+
 ### NTFS read and write
 
 - **Area:** filesystems
