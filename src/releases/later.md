@@ -183,3 +183,19 @@ and expects AppKit to keep drawing the standard window buttons on top of its own
 minimized or zoomed with the mouse. AppKit should keep the close, minimize and zoom buttons above the content in
 that mode, and honour `standardWindowButton:` placement and hiding for apps that move or hide them. Other apps
 with unified toolbars or tabs in the titlebar will need the same.
+
+### SMJobBless and AuthorizationExecuteWithPrivileges
+
+- **Area:** frameworks, security
+- **Status:** planned, needs code signature checks first
+- **Where:** ServiceManagement (`SMJobBless`, `SMJobRemove`), Security (`AuthorizationExecuteWithPrivileges`), pdauthd, launchd
+- **Owner:** nobody yet
+
+Both are stubs that always fail, so apps that install a privileged helper or copy themselves into
+/Applications with it (Firefox's install from its disk image, updaters) can't. Since 2026.12.1 pdauthd refuses
+`com.apple.ServiceManagement.blesshelper` and `system.privilege.admin` without showing a dialog, so nobody types
+a password for nothing. A real SMJobBless copies the helper into /Library/PrivilegedHelperTools, writes and
+loads its launchd job, and checks that the helper and the app are signed by the same developer
+(SMPrivilegedExecutables and SMAuthorizedClients). That check needs a code signature engine PureDarwin doesn't
+have yet; without it SMJobBless would run any tool as root behind one password prompt. When this lands, take
+the rights out of pdauthd's refused list.
