@@ -161,6 +161,30 @@ The RTL8814AE is left out because its driver needs LinuxKPI's USB support even o
 
 ## 2026.12
 
+### Disk images can't be ejected
+
+- **Area:** desktop
+- **Status:** done
+- **Where:** `main`, commits `589900903`, `f86851c8f`, `0ce955c79`
+- **Owner:** Vali, agent-assisted
+
+`hdiutil detach` and Finder's eject failed with "a volume is in use", because diskarbitrationd
+refused the unmount from diskimagesd. Every `.dmg` stayed mounted until reboot. The same branch adds
+`hdiutil` and diskimagesd to the X13s image.
+
+### Web on the full and Secure Boot images
+
+- **Area:** browser
+- **Status:** done, opens a window on real hardware
+- **Where:** `main`, commit `b5e778ad3`
+- **Owner:** Vali, agent-assisted
+
+Only the `wayland` image had a browser, so the `full` image and the Secure Boot image built from it
+had none, not even one to download a better browser with. Web and its libraries now go on `full`.
+Runs and fetches pages over the network in a VM. In a VM with no GPU, though, it often shows no
+window within 3 minutes, on `wayland` as well as `full`, while WebKit renders on the CPU. It opens a window on real hardware. The missing `hicolor`
+icon theme only causes a warning, and GTK uses its built-in icons.
+
 ### pd-selftest: on-device tests for any machine
 
 - **Area:** release
