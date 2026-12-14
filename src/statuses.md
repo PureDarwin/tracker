@@ -19,7 +19,7 @@ Every entry has a **Status** line in two parts: how firmly it's promised, then h
 | **in progress** | Someone is working on it. |
 | **merged** | The fix is on `main`, waiting for testing on real hardware. |
 | **waiting for testers** | Needs hardware we don't have on the bench. |
-| **done** | Fixed and tested. Moves to the [History](history.md) page with the release it shipped in. |
+| **done** | Fixed and tested. Moves to the [Completed](completed.md) page, under the release it ships in. |
 
 The two parts combine, so the same progress can mean different things: `committed, merged` is a
 fix on `main` that the release waits on until it's tested, while `planned, merged` is a fix on

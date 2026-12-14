@@ -10,6 +10,7 @@
 - [2027.1](releases/2027.1.md)
 - [Later](releases/later.md)
 - [Proposals and Ideas](proposals.md)
+- [Completed](completed.md)
 - [History](history.md)
 - [How to Read an Entry](statuses.md)
 - [Test Hardware](hardware.md)

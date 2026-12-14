@@ -1,0 +1,204 @@
+# Completed
+
+Finished work, with the entry it had on its release page. Newest release first. An entry moves
+here once its status is done. [History](history.md) sums up what each release finished.
+
+## 2026.12.1
+
+### The loader waits on a boot failure
+
+- **Area:** boot
+- **Status:** done, in the loader
+- **Where:** xnu-loader `efi_main`
+- **Owner:** Vali
+
+A failure before ExitBootServices returned to the firmware within a second, so the reason flashed past and the
+boot menu came back, as on several Threadripper and AM5 machines. The loader now waits for a key first.
+
+### Saving system settings with an administrator's password
+
+- **Area:** apps
+- **Status:** done on the branch
+- **Where:** Settings, a root settings service, pdauthd's org.puredarwin.settings.system right
+- **Owner:** Vali, agent-assisted
+
+Choosing the GPU in Settings failed with "Could not write /Library/Preferences" for anyone but root. Settings
+now asks an administrator and saves through a narrow root service. AMD GPUs also show their marketing name,
+such as "AMD Radeon RX 6600", instead of a PCI device ID.
+
+### arm64: the machine's name and cache sizes
+
+- **Area:** kernel, arm64
+- **Status:** done on the branch
+- **Where:** xnu-loader SMBIOS model, PDArmPlatformExpert, xnu `cpuid.c`
+- **Owner:** Vali, agent-assisted
+
+ACPI arm64 machines showed `VirtualMac2,1`, and CPUs with FEAT_CCIDX such as the Snapdragon X Elite reported
+nonsense cache sizes (a 768 byte L2). Machines now show their SMBIOS name, and the 64-bit cache geometry layout
+is decoded.
+
+### The command line and build tools in the `full` image
+
+- **Area:** images
+- **Status:** done on the branch
+- **Where:** the `full` image's package list
+- **Owner:** Vali
+
+The image most people download had no curl, git, bash or build tools. It now has the same set as `wayland`:
+curl and git with their certificates, the editors, make, cmake, meson, the autotools and Python, with a larger
+root to fit.
+
+### Sound on AMD laptops
+
+- **Area:** hardware
+- **Status:** done on the branch
+- **Where:** RavynHDAudio
+- **Owner:** Vali, agent-assisted
+
+AMD's HD Audio controller (1022:15e3) is matched, outputs come from each pin's default configuration, and the
+headphone jack switches between headphones and the speaker. Tested on an IdeaPad with a Realtek ALC257. HDMI
+audio and the headset mic are in [2026.12.2](2026.12.2.md).
+
+### Shutdown and restart messages on screen
+
+- **Area:** graphics
+- **Status:** done on `main`, tested in virtual machines
+- **Where:** `pdwm` (9f34dff90), IOGOPFramebuffer, IOVirtIOGPU, PDDRMFramebuffer and IOFramebuffer
+  (21e46be20)
+- **Owner:** Vali, agent-assisted
+
+Once the desktop has started, the screen kept its last frame during shutdown instead of handing
+the display back to the text console. The compositor now stops on SIGTERM and gives the display
+back, and the framebuffer drivers restore the text console at the first shutdown message, before
+the kernel prints anything. Tested with the firmware framebuffer and virtio-gpu, for both
+shutting down and restarting. The DRM path (i915, amdgpu, nouveau, msm) builds but hasn't run on
+real hardware. Logging out without shutting down still leaves the old boot text frozen on a
+virtio-gpu screen.
+
+### Resizing from a top corner flickers
+
+- **Area:** desktop
+- **Status:** done on `main`, tested in a virtual machine
+- **Where:** neuswc (766d805a2), WindowServer (9b0805a48)
+- **Owner:** Vali, agent-assisted
+
+2026.12 fixed the window running away off the screen when dragged by its top-left or top-right
+corner (76d923ca1). It still isn't smooth like the bottom-right corner: for a frame the taller
+window shows at its old position, growing downward, and then snaps up into place. The compositor
+moves the window as soon as the larger buffer arrives, so the stray frame likely comes from the
+app side, a buffer presented before its configure is acknowledged or two commits per step.
+Capture it frame by frame in a VM to find which, then make the size and position change land in
+the same frame.
+
+Fixed: the frames showed the stray frame came after the button was released, from buffers that
+arrived late for the last configures, which neuswc placed with the top-left fixed. neuswc now
+keeps the window anchored until the app commits the size it was last asked for, and WindowServer
+answers each configure with one commit of the new size instead of two.
+
+### The project's WebAssembly build checks fail
+
+- **Area:** build
+- **Status:** done on `main`, both checks pass
+- **Where:** `nix/wasm.nix`, Foundation, AppKit, LaunchServices, CoreFoundation (cd26b58e5)
+- **Owner:** Vali, agent-assisted
+
+`web-check` and `web-check-gl` build Foundation and AppKit for the browser, and both stopped
+building in December as the native code moved on. 2026.12 shipped with this noted, since nothing
+in the images uses that build. They build again, and the last runtime failure was CoreFoundation
+no longer recognizing its own objects after libobjc2 gave them a hidden class for `@synchronized`.
+The same fix keeps retain and release on CF's path for those objects on every platform.
+
+### The `full` image prints nothing on the serial port after the loader
+
+- **Area:** images
+- **Status:** done on `main`
+- **Where:** the `full` and Secure Boot images' boot-args (aa67e209b)
+- **Owner:** Vali
+
+The `full` and Secure Boot images leave `serial=3` out of their boot-args, so after the loader
+jumps to the kernel nothing more goes to the serial port and there's no shell there. The desktop
+comes up normally. The test harness now copes with it, but the images should match `wayland` and
+`nvidia-580`, which set `serial=3`. They do now, and the `full` image reaches the serial shell.
+
+### arm64 doesn't find its disk in UTM
+
+- **Area:** hardware, arm64
+- **Status:** done on `main`, tested in QEMU
+- **Where:** xnu-loader (`pd-ecam`), PDArmPCI (1181377be), the lock bump (57bcc7cf1),
+  [#253](https://github.com/PureDarwin/PureDarwin/issues/253)
+- **Owner:** Vali, agent-assisted
+
+The arm64 image stalled waiting for its root disk in UTM. PDArmPCI guessed where QEMU's PCI
+configuration space was from the CPU's address size, and UTM can start the machine with
+`highmem=off`, which moves it below 4 GiB. The loader now passes the real address from the
+firmware's device tree, or from ACPI's MCFG table when the firmware has no device tree, and
+PDArmPCI uses it. Tested in QEMU with `highmem=off` and `highmem=on`. Not yet tested in UTM itself.
+
+### More Realtek Wi-Fi cards in rtw89
+
+- **Area:** hardware, Wi-Fi
+- **Status:** done on `main`, untested on hardware
+- **Where:** `PDFBSDrtw89` (a48dfb4ec, 61a2dac55)
+- **Owner:** Vali
+
+rtw89 drove only the RTL8852BE and RTL8852CE. It now also builds and matches the RTL8852BE-VT
+(8852BT, `10ec:b520`), the RTL8851BE, the RTL8852AE, the RTL8852BE's second ID (`b85b`) and the
+RTL8922AE, each with its firmware. None of them has run on real hardware yet. The RTL8922AE is a
+Wi-Fi 7 card, and net80211 has no Wi-Fi 7, so it can at best connect at Wi-Fi 6 or older.
+
+### Realtek rtw88 Wi-Fi
+
+- **Area:** hardware, Wi-Fi
+- **Status:** done on `main`, untested on hardware
+- **Where:** `PDFBSDrtw88` (a023d721e, eff25280b)
+- **Owner:** Vali, agent-assisted
+
+A new kext for Realtek's rtw88 PCIe cards, from FreeBSD's copy of the driver (every file dual
+licensed GPL-2.0 or BSD-3-Clause, used under BSD), loaded from the auxiliary kernel collection with
+its firmware in `/Library/Firmware/rtw88`. It covers the RTL8822BE, RTL8822CE, RTL8821CE and
+RTL8723DE. The `full` image builds and boots with it, but none of these cards has been tried yet.
+The RTL8814AE is left out because its driver needs LinuxKPI's USB support even on PCI.
+
+## 2026.12
+
+### ext4: one busy writer froze the whole system
+
+- **Area:** storage
+- **Status:** committed, done
+- **Where:** the ext4 kext, `022959898` and `0c23d90e2`
+- **Owner:** Vali
+
+On a USB stick, Firefox setting up its profile froze every app, the compositor and the mouse for up
+to a second at a time: the mount-wide lock was held across every journal commit. Journal commits
+now run on their own thread without that lock, and fsync waits only for its own commit. 2026.12 is
+held until this was tested on real hardware, and it was, on the IdeaPad.
+
+**Tried:**
+
+- The commit thread, checked with a userspace crash harness that compiles the real kext code and
+  models lost and reordered disk writes: thousands of trials clean, where the old code corrupted up
+  to 1 in 8. Kept.
+- On the IdeaPad that removed the desktop freezes, but the Dock, the menu bar and Finder still
+  waited up to half a second on the same lock. A second pass took `stat`, `fstat`, `readlink` and
+  read and write accounting off the lock, batched the zero-fill and moved near-full commits outside
+  it. On the IdeaPad, with Firefox writing 14 MB in 20 seconds, no desktop process waited on a file
+  call. Kept.
+
+### Intel GL fell back to the CPU on some boots
+
+- **Area:** graphics
+- **Status:** committed, done
+- **Where:** commits `77a77fc63`, `fec285853`
+
+The compositor tried GL once at start-up. It now retries for a few seconds, and logs which EGL step
+failed. GL confirmed on HD 4000 (Ivy Bridge) and UHD 605 (Gemini Lake).
+
+### Fingerprint reader froze the mouse
+
+- **Area:** hardware
+- **Status:** committed, done for 2026.12, off by default
+- **Where:** commits `4f45a9451`, `1d903b95c`
+
+On a Dell laptop the ControlVault reader never answered, and fingerprintd retried it forever. Each
+retry's USB timeouts stalled the mouse. It now gives up after two tries, and fingerprint login is
+off by default in 2026.12. See 2027.1.
