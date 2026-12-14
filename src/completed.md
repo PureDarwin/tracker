@@ -161,6 +161,19 @@ The RTL8814AE is left out because its driver needs LinuxKPI's USB support even o
 
 ## 2026.12
 
+### pd-selftest: on-device tests for any machine
+
+- **Area:** release
+- **Status:** done, Joe's run on the ThinkPad X13s passed
+- **Where:** `main`, commits `817205f7b` to `0d01a8b33`
+- **Owner:** Vali, agent-assisted
+
+Runs compat-ci's and appsweep's checks on the machine itself, plus hardware checks (GPU and GL,
+network, audio, disks, crashes, failed services), and writes a report in the compat database's
+format. Lets testers benchmark real machines, first Joe on the ThinkPad X13s. Works in a VM from a
+built `wayland` image, including installing `.dmg` apps, and appsweep from the host still works.
+Ships on `full`, `wayland`, `nvidia-580` and `arm64-x13s`. Joe ran it on the ThinkPad X13s and it passed.
+
 ### ext4: one busy writer froze the whole system
 
 - **Area:** storage
