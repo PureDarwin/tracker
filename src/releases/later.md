@@ -169,3 +169,17 @@ checker, and add NTFS to the crash harness (`tests/ext4-crash`), which loses and
 that weren't flushed yet. Writes get turned on only once those pass. Leave out `newfs/`: it comes from ntfs-3g and points at a license file that isn't in the
 repository, so it's GPL. Formatting NTFS can wait or be written separately. macFUSE with ntfs-3g
 isn't an option: macFUSE's kernel extension is proprietary now and ntfs-3g is GPL.
+
+### Firefox's window has no close, minimize and zoom buttons
+
+- **Area:** frameworks, apps
+- **Status:** planned, size not known yet
+- **Where:** AppKit's NSWindow titlebar (full-size content view, transparent titlebar, standard window buttons)
+- **Owner:** nobody yet
+
+Firefox draws its tabs into the titlebar area: it asks for a full-size content view and a transparent titlebar,
+and expects AppKit to keep drawing the standard window buttons on top of its own content in the top left. In
+2026.12 nothing shows there once Firefox's content is layered over the titlebar, so the window can't be closed,
+minimized or zoomed with the mouse. AppKit should keep the close, minimize and zoom buttons above the content in
+that mode, and honour `standardWindowButton:` placement and hiding for apps that move or hide them. Other apps
+with unified toolbars or tabs in the titlebar will need the same.
