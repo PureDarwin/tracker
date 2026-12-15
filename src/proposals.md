@@ -29,7 +29,7 @@ The constraints:
 ### Hardware-accelerated desktop on the NVIDIA 580 image
 
 - **Area:** graphics
-- **Status:** proposal
+- **Status:** proposal, merged
 - **Where:** neuswc (`libswc/fb.c`, `gpu_renderer`), the NVIDIA userland under elftrans, Venus
 - **Owner:** nobody yet
 
@@ -39,7 +39,10 @@ frame. Checked on the Quadro K620 with the 2026.12 image: the desktop starts eve
 accelerated. A GPU path for the compositor would need GL or Vulkan on top of the NVIDIA userland,
 for example through Venus, which already runs as the `venus-vtest` service for Vulkan apps.
 
-**Tried:** nothing yet.
+Two paths are on `main`, neither checked on the K620 yet: neuswc compositing with zink over `venus-vtest`
+(0b0c5d311), and `pdnvgl`, a daemon that runs the NVIDIA userland's own EGL and GL for neuswc (0bcf8c4fd).
+
+**Tried:** nothing on hardware yet.
 
 ### PureDarwin on the Intel Galileo through a64x
 
