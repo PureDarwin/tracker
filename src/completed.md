@@ -19,6 +19,52 @@ and turns the decoded NV12 frames into CGImages. NVIDIA cards decode through `li
 and working on NVIDIA (a Quadro K620 through `pdnvdec`) and on VirtIO. Not yet tried on AMD through
 Vulkan Video and VA-API, or on other NVIDIA generations.
 
+### Firefox can't decode YouTube's audio through AudioToolbox
+
+- **Area:** audio
+- **Status:** done, tested by Vali
+- **Where:** AudioToolbox (the format and converter APIs Firefox's AppleATDecoder uses), d19b962f1
+- **Owner:** nobody yet
+
+On YouTube, Firefox's audio decoder fails before playing anything:
+`AppleATDecoder::GetInputAudioDescription` reports "Unable to get format info" (error 561213539),
+retries several times, then gives up on the audio track. AudioToolbox doesn't answer the format
+query Firefox makes for the stream's codec configuration, most likely `AudioFormatGetProperty`
+with `kAudioFormatProperty_FormatInfo` or the format list for AAC or Opus. Find exactly which calls
+fail, implement them, and check that the decoded audio is right. This is separate from the missing
+audio output on AMD machines, where Firefox also reports `OpenCubeb() failed` because there's no
+output device.
+
+d19b962f1 on `main` implements `kAudioFormatProperty_FormatInfo` and the format list, and decodes compressed
+audio in AudioConverter through libavcodec. Not yet tried with Firefox on YouTube.
+
+### Audio distorts on loud passages: clipping at full scale
+
+- **Area:** audio
+- **Status:** done, tested by Vali
+- **Where:** gain staging between the mixer, coreaudiod and RavynHDAudio's volume control, d39576219
+- **Owner:** nobody yet
+
+Music sounded like it stuttered or repeated, at first taken for underruns. Testing (2026-12-14) in QEMU with
+intel-hda into PipeWire showed it is clipping: the loud instrumental parts of a song broke up, and the same
+song at half its level (ffmpeg `-af volume=0.5` into pcmplay) played flawlessly, with or without live decoding.
+The engine's float to 16-bit conversion clamps correctly, so somewhere a gain above 0 dB pushes full-scale
+material over: the mixer or coreaudiod applying more than unity gain or adding a stream twice, the volume
+control's default or top step mapping past the codec's 0 dB step, or the host side. Find which, keep unity gain
+as the loudest setting, and check the default output volume. A separate, smaller point: pcmplay keeps only
+about a quarter of a second queued, which is thin for live input, and an underrun should give silence rather
+than stale ring contents.
+
+There may be a second bug: short replays of a fragment might still happen at half level, so an underrun
+where the controller replays stale ring contents is suspected but not confirmed. If it holds up, look at the
+engine following the ring with a polled timer (fWrapTimer) instead of the buffer descriptor IOC interrupt,
+whether IOAudioFamily's erase head clears behind the play position, and pcmplay's thin queue. Test from a
+pre-decoded file at half level, on the IdeaPad's ALC257 as well as QEMU.
+
+d39576219 on `main` caps the volume control at the codec's 0 dB step, clamps coreaudiod's mix, lowers the
+default volume to 0.75, erases played frames every 42 ms so an underrun plays silence, and gives pcmplay 12
+buffers instead of 3. Not retested by ear yet.
+
 ## 2026.12.1
 
 ### The loader waits on a boot failure
