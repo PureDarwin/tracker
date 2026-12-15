@@ -24,7 +24,7 @@ Vulkan Video and VA-API, or on other NVIDIA generations.
 - **Area:** audio
 - **Status:** done, tested by Vali
 - **Where:** AudioToolbox (the format and converter APIs Firefox's AppleATDecoder uses), d19b962f1
-- **Owner:** nobody yet
+- **Owner:** Vali
 
 On YouTube, Firefox's audio decoder fails before playing anything:
 `AppleATDecoder::GetInputAudioDescription` reports "Unable to get format info" (error 561213539),
@@ -43,7 +43,7 @@ audio in AudioConverter through libavcodec. Not yet tried with Firefox on YouTub
 - **Area:** audio
 - **Status:** done, tested by Vali
 - **Where:** gain staging between the mixer, coreaudiod and RavynHDAudio's volume control, d39576219
-- **Owner:** nobody yet
+- **Owner:** Vali, agent-assisted
 
 Music sounded like it stuttered or repeated, at first taken for underruns. Testing (2026-12-14) in QEMU with
 intel-hda into PipeWire showed it is clipping: the loud instrumental parts of a song broke up, and the same
