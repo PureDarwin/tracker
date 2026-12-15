@@ -3,6 +3,22 @@
 Finished work, with the entry it had on its release page. Newest release first. An entry moves
 here once its status is done. [History](history.md) sums up what each release finished.
 
+## 2026.12.2
+
+### Hardware video decode
+
+- **Area:** graphics
+- **Status:** done, on NVIDIA and VirtIO
+- **Where:** VideoToolbox (`vt_hwdec.h`, `vt_vaapi.c`, `vt_vulkan.c`), `pdvideod`, `pdnvdec`,
+  commits 404138d76, 1bce6d369 and f79ff90e1
+- **Owner:** Vali
+
+Decoding video on the GPU, behind VideoToolbox. VideoToolbox hands compressed frames to `pdvideod`
+and turns the decoded NV12 frames into CGImages. NVIDIA cards decode through `libnvcuvid` and the
+`pdnvdec` daemon, and amdgpu and radeon through Vulkan Video on RADV or through VA-API. Tested
+and working on NVIDIA (a Quadro K620 through `pdnvdec`) and on VirtIO. Not yet tried on AMD through
+Vulkan Video and VA-API, or on other NVIDIA generations.
+
 ## 2026.12.1
 
 ### The loader waits on a boot failure
