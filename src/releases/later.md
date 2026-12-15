@@ -141,17 +141,6 @@ permissively licensed and needs no proprietary firmware, so it can be ported the
 `PDLinuxKPI`, the way `iwlwifi` and `rtw89` work. Each driver's license gets checked before porting.
 Suggested by Dio.
 
-### Realtek rtw88 Wi-Fi
-
-- **Area:** hardware, Wi-Fi
-- **Status:** proposal
-- **Where:** a new `PDFBSDrtw88` on `PDLinuxKPI`, next to `PDFBSDrtw89`
-- **Owner:** nobody yet
-
-Realtek's rtw88 cards (RTL8822B/C, RTL8821C, RTL8723D and others) have no driver. `rtw89` already
-runs through `PDLinuxKPI`, and rtw88 works the same way, so it can follow the same port. Its
-license gets checked first. Suggested by Dio.
-
 ### Aquantia / Marvell AQtion Ethernet
 
 - **Area:** hardware, networking
