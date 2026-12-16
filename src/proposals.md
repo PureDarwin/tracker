@@ -114,3 +114,27 @@ The order:
   number setup running off the boot CPU. Three normal boots with two CPUs all reached the shell,
   with the PRNG set up before the second CPU starts, as the code requires. It only showed up under
   the debugger, so riscv64 runs with two CPUs as before.
+
+### lspci and ip for people coming from Linux
+
+- **Area:** userland
+- **Status:** proposal
+- **Where:** src/Userspace, new lspci and ip tools
+- **Owner:** nobody yet
+
+Bug reports and help threads keep asking people for `lspci -nn` and `ip addr`, and anyone coming from
+Linux reaches for them first. PD has the same information, but only through `ioreg` and `ifconfig`,
+so every request needs translating. Two small tools would close that gap:
+
+- `lspci` walks the IORegistry's PCI devices and prints the Linux layout, `bus:dev.fn class: vendor
+  device [vvvv:dddd] (rev nn)`, with `-nn`, `-v` (BARs, IRQ, the matched driver) and `-k` (the kext
+  bound to each device). Names come from a pci.ids database, which is BSD-3 or GPL-2 dual licensed,
+  so it ships under BSD-3.
+- `ip` covers `ip addr`, `ip link` and `ip route` over the same calls `ifconfig` and `route` use,
+  read-only at first. Changing settings stays with `ifconfig`, `route` and Settings.
+
+Both are PD's own code, BSD licensed, written fresh. Linux's pciutils and iproute2 are GPL and stay
+off-limits. The macOS tools stay the primary interface: these are translations, not replacements.
+Done means the two commands give output a Linux user can read without help, on x86_64 and arm64.
+
+**Tried:** nothing yet.
