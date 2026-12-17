@@ -154,6 +154,32 @@ recent desktop boards and in Thunderbolt adapters) has no driver. FreeBSD's `aq(
 `ix`. Its license and whether it needs firmware loaded from the host get checked before porting.
 Suggested by Irate Phantasm.
 
+### Broadcom BCM4360 Wi-Fi
+
+- **Area:** hardware, Wi-Fi
+- **Status:** planned
+- **Where:** a new Broadcom Wi-Fi driver, which port it comes from is still open
+- **Owner:** nobody yet
+
+PureDarwin has no driver for Broadcom Wi-Fi, and Settings shows no Wi-Fi hardware on machines that
+have only a Broadcom card. The BCM4360 (802.11ac, `14e4:43a0`) is in many 2013-2015 MacBook Air and
+MacBook Pro models. The open drivers that exist cover other Broadcom chips: `brcmfmac` the
+FullMAC ones, `brcmsmac` and `bwn` older SoftMAC ones. Which of them, if any, can drive the BCM4360,
+and under which license, gets checked before choosing a port. Reported on a MacBook Air in
+[issue 256](https://github.com/PureDarwin/PureDarwin/issues/256).
+
+### ASIX AX88179 USB Ethernet (the original, not the AX88179A)
+
+- **Area:** hardware, networking
+- **Status:** proposal
+- **Where:** a new USB Ethernet driver, FreeBSD's `axge(4)` is the likely port
+- **Owner:** nobody yet
+
+`PDUSBNCM` matches the AX88179A through its standard CDC NCM mode. The original AX88179 shares its USB
+ID (`0b95:1790`) but only speaks ASIX's own protocol, so it needs a driver of its own. It's built
+into many USB-C docks. FreeBSD's `axge(4)` drives it, its license gets checked before porting.
+Reported in a docking station in [issue 256](https://github.com/PureDarwin/PureDarwin/issues/256).
+
 ### NTFS read and write
 
 - **Area:** filesystems
