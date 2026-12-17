@@ -138,3 +138,33 @@ off-limits. The macOS tools stay the primary interface: these are translations, 
 Done means the two commands give output a Linux user can read without help, on x86_64 and arm64.
 
 **Tried:** nothing yet.
+
+### kexec for XNU on x86
+
+- **Area:** kernel
+- **Status:** proposal
+- **Where:** xnu (osfmk/i386, a new loader syscall or IOKit user client), xnu-loader's boot_args handoff
+- **Owner:** nobody yet
+
+Load a new kernel and kernel collections from the running system and jump into them without going
+through the firmware. Testing a kernel on hardware today means writing about 38 MB to a small,
+slow EFI system partition and waiting for a full firmware reboot every time. kexec would load
+them from the root disk and boot straight into them.
+
+The pieces:
+
+- A loader in the running kernel that reads the kernel collection and the aux KC into physically
+  contiguous memory, with boot args, the memory map and the framebuffer info.
+- A handoff that rebuilds what xnu-loader passes today: the boot_args struct with the EFI memory
+  map, the device tree and video info, mostly copied from what the current boot received.
+- A shutdown path that quiesces devices so DMA stops, parks all CPUs but one, turns paging off and
+  jumps to the new kernel's entry point.
+
+The constraints:
+
+- EFI boot services are gone by then, so the new kernel must not need them, and the framebuffer it
+  starts on is the one the DRM driver left running (the panic console already tracks that buffer).
+- Devices still doing DMA into the new kernel's memory are the main risk. A first version can
+  require the GPU, network and storage drivers that can't be quiesced to be unloaded first.
+
+**Tried:** nothing yet.
