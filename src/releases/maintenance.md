@@ -37,17 +37,6 @@ Gemini Lake, UHD 605. The bar's background draws, but not its logo, menus or clo
 compositor's GL, missing CPU features, the font cache. Next test: `PD_O2_BACKEND=software` and
 `PD_O2_TRACE=1` for the session, to see if app-side GPU drawing on iris is the cause.
 
-### EHCI interrupt polling can drop keys
-
-- **Area:** USB
-- **Status:** planned, unless the 2026.12 hardware test shows it's bad enough to fix now
-- **Where:** found while fixing EHCI hot-plug
-- **Owner:** nobody yet
-
-Each interrupt read waits under a lock on one shared periodic queue. With many HID interfaces each
-is polled only about every 100 ms, and reports that arrive just after a 20 ms timeout are lost. The
-real fix is a periodic queue per endpoint that isn't waited on synchronously.
-
 ### NVIDIA 580 driver on GeForce cards
 
 - **Area:** graphics
