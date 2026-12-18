@@ -168,3 +168,22 @@ The constraints:
   require the GPU, network and storage drivers that can't be quiesced to be unloaded first.
 
 **Tried:** nothing yet.
+
+### Installing themes and add-ons properly
+
+- **Area:** desktop, packaging
+- **Status:** proposal
+- **Where:** Installer/pkg tooling, Settings, NSInterfaceTheme
+- **Owner:** nobody yet
+
+The PureDarwin Xmas theme for 2026-12-26 ships as one archive with `install.sh` and `uninstall.sh`.
+That is fine for a one-off, but every theme or add-on would repeat the same script work. The proper
+way: themes and small add-ons (applets, LaunchAgents) ship as signed packages that Installer opens
+with a double-click, recorded in the package receipts so they can be removed cleanly. Settings
+gets an Appearance pane that lists installed themes, switches between them live and removes them.
+Signing uses the same pdkey release keys as images.
+
+Done means a theme goes from download to active without Terminal, and comes off again leaving
+nothing behind, on x86_64 and arm64.
+
+**Tried:** the Xmas theme's archive plus install script, the stopgap this replaces.
