@@ -67,6 +67,17 @@ buffers instead of 3. Not retested by ear yet.
 
 ## 2026.12.1
 
+### Your own desktop picture
+
+- **Area:** desktop
+- **Status:** done, shipped in 2026.12.1
+- **Where:** Settings' Desktop & Wallpaper pane, 6ba0c1134
+- **Owner:** Vali
+
+Settings' Desktop & Wallpaper pane picks any picture with Choose..., beside the bundled ones, with fill,
+fit, stretch, centre and tile and a background colour. The built-in community wallpapers are their own
+entry in [2027.1](releases/2027.1.md#community-wallpapers).
+
 ### Shells outside a login session start in the C locale
 
 - **Area:** userland
