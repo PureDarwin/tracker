@@ -128,9 +128,9 @@ the Darwin 20 work) would make it clear which version a page is about. Most curr
 little between releases, so they keep version-specific notes inline instead of being copied per
 version. Hamish offered to work on this in July 2026, with a draft pull request for feedback.
 
-### Atheros Wi-Fi
+### Atheros wireless
 
-- **Area:** hardware, Wi-Fi
+- **Area:** hardware, wireless
 - **Status:** proposal
 - **Where:** a new `PDFBSDath` on `PDFreeBSDKPI`, later ath10k and newer on `PDLinuxKPI`
 - **Owner:** nobody yet
@@ -154,14 +154,14 @@ recent desktop boards and in Thunderbolt adapters) has no driver. FreeBSD's `aq(
 `ix`. Its license and whether it needs firmware loaded from the host get checked before porting.
 Suggested by Irate Phantasm.
 
-### Broadcom BCM4360 Wi-Fi
+### Broadcom BCM4360 wireless
 
-- **Area:** hardware, Wi-Fi
+- **Area:** hardware, wireless
 - **Status:** planned
-- **Where:** a new Broadcom Wi-Fi driver, which port it comes from is still open
+- **Where:** a new Broadcom wireless driver, which port it comes from is still open
 - **Owner:** nobody yet
 
-PureDarwin has no driver for Broadcom Wi-Fi, and Settings shows no Wi-Fi hardware on machines that
+PureDarwin has no driver for Broadcom wireless, and Settings shows no wireless hardware on machines that
 have only a Broadcom card. The BCM4360 (802.11ac, `14e4:43a0`) is in many 2013-2015 MacBook Air and
 MacBook Pro models. The open drivers that exist cover other Broadcom chips: `brcmfmac` the
 FullMAC ones, `brcmsmac` and `bwn` older SoftMAC ones. Which of them, if any, can drive the BCM4360,

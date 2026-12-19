@@ -20,7 +20,7 @@ are next.
   longer leak file descriptors, and hovering no longer touches files.
 - **Menu bar:** a relaunched app shows its menus again, the bar falls back to Finder's menus when no
   app is in front, and Restart and Shut Down work through loginwindow.
-- **Wi-Fi:** joins pick the strongest access point, a disconnect or Forget sticks, Settings no
+- **Wireless:** joins pick the strongest access point, a disconnect or Forget sticks, Settings no
   longer crashes or hangs during a scan, and the scan list merges instead of clearing.
 - **Networking:** a USB Ethernet adapter plugged in after boot gets an address, and `ifconfig` is
   included.

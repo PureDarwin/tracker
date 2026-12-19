@@ -67,6 +67,59 @@ buffers instead of 3. Not retested by ear yet.
 
 ## 2026.12.1
 
+### Shells outside a login session start in the C locale
+
+- **Area:** userland
+- **Status:** done, shipped in 2026.12.1 (d9ffff882)
+- **Where:** launchd's job setup (`src/Libraries/XPC/launchd/core.c`), loginwindow already sets LANG
+- **Owner:** Vali
+
+loginwindow gives a desktop session `LANG=en_US.UTF-8`, but anything launchd starts another way, such as
+a root shell from another compositor or a daemon, gets no LANG, so foot warns that 'C' is not a UTF-8
+locale and tools fall back to ASCII. The C.UTF-8 and en_US.UTF-8 locales are installed. launchd now
+defaults LANG to en_US.UTF-8 for every job, and a LANG from the plist or the caller still wins.
+
+### Pointer acceleration for relative mice
+
+- **Area:** desktop, input
+- **Status:** done, shipped in 2026.12.1
+- **Where:** neuswc `pointer.c` acceleration curve (82050cbf2), Settings pointer speed slider (b2a60b7af)
+- **Owner:** nobody yet
+
+Relative mouse motion goes to the pointer 1:1, one count per pixel, with no acceleration curve, so a real
+mouse feels very slow, most of all on large screens. Seen in QEMU with `usb-mouse` in
+[#255](https://github.com/PureDarwin/PureDarwin/issues/255). Absolute devices such as `usb-tablet` aren't
+affected. Add an acceleration curve for every relative mouse (USB, PS/2, virtio) and a speed setting that
+Settings can expose, with a default that feels like other desktops.
+
+### Metal's device calls itself "PureDarwin airjitd"
+
+- **Area:** graphics, frameworks
+- **Status:** done, shipped in 2026.12.1
+- **Where:** the Metal framework's MTLDevice name, PureDarwin a1108a3ae
+- **Owner:** nobody yet
+
+`MTLDevice.name` reports "PureDarwin airjitd", the name of the Metal shader service, not a GPU. Firefox's WebGL
+runs on ANGLE over Metal and reads the vendor from that name: "Couldn't sanitize Metal ANGLE renderer
+\"PureDarwin airjitd\"" in its log, which leaves the GPU unknown and is the worst case for its block lists.
+Seen under virtio-gpu, but it is the same on real GPUs. Report the underlying GPU instead: the host GPU Venus
+names on virtio, and the name Mesa or libdrm's amdgpu.ids gives on real hardware, for example
+"AMD Radeon RX 6600".
+
+Seen again on 2026-12-14: with the unknown GPU, Firefox stops video playback with an error. Ship this together
+with hardware video decode, airjitd already knows the Vulkan device it runs on and can report its name.
+
+### Web.app doesn't quit properly
+
+- **Area:** apps
+- **Status:** done, shipped in 2026.12.1
+- **Where:** Web.app, WebKitGTK's helper processes, 5aa63adcc
+- **Owner:** nobody yet
+
+Closing Web doesn't end it cleanly: the window or its processes stay behind. WebKitGTK runs separate web and
+network processes, so likely those aren't told to exit, or Web doesn't quit when its last window closes. Find
+what keeps running after the window closes, and make quitting end every process Web started.
+
 ### The loader waits on a boot failure
 
 - **Area:** boot
@@ -196,9 +249,9 @@ configuration space was from the CPU's address size, and UTM can start the machi
 firmware's device tree, or from ACPI's MCFG table when the firmware has no device tree, and
 PDArmPCI uses it. Tested in QEMU with `highmem=off` and `highmem=on`. Not yet tested in UTM itself.
 
-### More Realtek Wi-Fi cards in rtw89
+### More Realtek wireless cards in rtw89
 
-- **Area:** hardware, Wi-Fi
+- **Area:** hardware, wireless
 - **Status:** done on `main`, untested on hardware
 - **Where:** `PDFBSDrtw89` (a48dfb4ec, 61a2dac55)
 - **Owner:** Vali
@@ -206,11 +259,11 @@ PDArmPCI uses it. Tested in QEMU with `highmem=off` and `highmem=on`. Not yet te
 rtw89 drove only the RTL8852BE and RTL8852CE. It now also builds and matches the RTL8852BE-VT
 (8852BT, `10ec:b520`), the RTL8851BE, the RTL8852AE, the RTL8852BE's second ID (`b85b`) and the
 RTL8922AE, each with its firmware. None of them has run on real hardware yet. The RTL8922AE is a
-Wi-Fi 7 card, and net80211 has no Wi-Fi 7, so it can at best connect at Wi-Fi 6 or older.
+802.11be card, and net80211 has no 802.11be, so it can at best connect at 802.11ax or older.
 
-### Realtek rtw88 Wi-Fi
+### Realtek rtw88 wireless
 
-- **Area:** hardware, Wi-Fi
+- **Area:** hardware, wireless
 - **Status:** done on `main`, untested on hardware
 - **Where:** `PDFBSDrtw88` (a023d721e, eff25280b)
 - **Owner:** Vali, agent-assisted
