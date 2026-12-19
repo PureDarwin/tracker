@@ -227,3 +227,122 @@ loads its launchd job, and checks that the helper and the app are signed by the 
 (SMPrivilegedExecutables and SMAuthorizedClients). That check needs a code signature engine PureDarwin doesn't
 have yet; without it SMJobBless would run any tool as root behind one password prompt. When this lands, take
 the rights out of pdauthd's refused list.
+
+### Smarter wireless access point selection
+
+- **Area:** hardware
+- **Status:** planned
+- **Where:** `wifiutil` (`pdwifi.c`), the net80211 join path
+- **Owner:** nobody yet
+
+2026.12 joins the strongest access point from the last scan first, and if that fails lets the kernel
+pick, which can still try far access points that never answer, about 20 to 30 seconds each. On a
+mesh or multi-radio network with one name that adds up. Next: try the other access points in order
+of signal, then choose by band preference, channel congestion, connection history and roaming
+hysteresis.
+
+### DTrace: the kernel binary warning and fbt coverage on arm64
+
+- **Area:** tools
+- **Status:** planned
+- **Where:** libdtrace `dt_module.c` (`dtrace_kernel_path`), fbt on arm64
+- **Owner:** nobody yet
+
+Every dtrace run prints "failed to retrieve the kernel binary, the module cache will not be
+updated", because libdtrace can't find the kernel file to read its type information from. Probes
+work, but scripts that use kernel types can't. Point it at the kernel inside the kernel collection.
+Separately, fbt on the X13s offers about 13,000 probes but skips some functions, for example
+`vn_open_auth` and `vn_stat`. Find which prologues the arm64 fbt doesn't recognise. syscall, fbt
+and pid were all tested on the X13s for 2026.12 and fire.
+
+### Web.app draws on the CPU even with a GPU driver
+
+- **Area:** apps, graphics
+- **Status:** planned
+- **Where:** Web.app, WebKitGTK's compositing
+- **Owner:** nobody yet
+
+Web was a late addition to 2026.12, and parts of a page are still drawn on the CPU even when amdgpu, i915
+or nouveau gives the desktop GL. On a Ryzen 5 4500 with an RX 6600 that was enough to load the whole
+machine. Wire up WebKitGTK's GPU compositing where a GL driver is running, and keep the CPU path for
+machines without one. Web's page rendering also looks poor beyond the speed, and it stutters on a
+virtio-gpu VM with Venus, so check the result as well as the frame rate.
+
+### Pale Moon based browsers don't start: no CoreUI
+
+- **Area:** frameworks, app compatibility
+- **Status:** planned, cause found
+- **Where:** nothing yet, a new `CoreUI.framework` in PrivateFrameworks
+- **Owner:** Vali
+
+Phantom Satellite 35.0.3 ([#274](https://github.com/PureDarwin/PureDarwin/issues/274)), a Pale Moon
+fork, stops before it starts: its `XUL` links `/System/Library/PrivateFrameworks/CoreUI.framework`,
+which PD doesn't have. It uses one function, `CUIDraw`, which UXP's native theme code calls to draw
+controls. Firefox no longer links CoreUI, which is why it launches. compat-ci's symbol check on the
+whole app finds more that would stop it the same way: `CoreSymbolication` in PrivateFrameworks (PD
+builds one for DTrace but doesn't ship it there), and 30 symbols PD doesn't export. AppKit print and
+speech keys (8), `CGContextSetCompositeOperation` and three private CGS window calls (4), Carbon events
+and HITheme menu drawing (7), and CoreServices aliases, handles and Launch Services (11). Fix: a CoreUI with `CUIDraw`, first drawing nothing so the browser loads and shows what it
+needs next, then mapping its widget requests (push buttons, scroll bars, checkboxes and the rest)
+onto PD's theme parts through `NSInterfaceTheme`. The call's layout comes from Mozilla's and WebKit's
+public CoreUI headers (MPL and BSD).
+
+### macOS command-line tools
+
+- **Area:** userland
+- **Status:** planned, in progress
+- **Where:** `nix/pkgs/base/toybox.nix`, `src/Userspace/shell_cmds`, `text_cmds`, `system_cmds`, the full image's package list, new PD tools
+- **Owner:** nobody yet
+
+A check of about 300 commands macOS ships, run on the 2026.12.1 full image, found many missing. Install
+scripts and build systems call them, so failures look like app bugs. In order of cost:
+
+1. Enable or ship what PD already builds: more toybox applets (od, hexdump, base64, install, nproc, tac,
+   chgrp, cpio, zcat, top, uptime, w, who, groups, cal), the missing /bin/nc link (toybox builds nc, only
+   /bin/netcat is linked), and perl in the full image. PD mixes toybox with standalone tools on purpose, nl
+   and fold already ship that way.
+2. Apple's open-source command sets, partly built already: column, fmt, pr, join, col, ul, vis, unvis,
+   chflags, su, crontab, at, bc, dc, script, units, finger, Apple's top.
+3. Small PD tools on frameworks PD has: defaults, plutil, PlistBuddy, xattr, pbcopy, pbpaste, afplay, logger,
+   log, scutil --get, screencapture, system_profiler, caffeinate, ditto, codesign and spctl (verify, display,
+   ad-hoc signing).
+4. Bigger: man (mandoc and the pages), diskutil, sips, textutil, dig, nslookup, host, rsync (OpenBSD's ISC
+   openrsync, which macOS ships as rsync), lldb, atos, osascript.
+
+Tools PD ships should also behave like Apple's where scripts depend on it. First, swap toybox's sed, stat,
+date and xargs for Apple's versions: `sed -i '' ...` leaves the file unchanged (toybox reads '' as the
+script), `stat -f %z` means file system info, and `date -j -f`, `date -v` and `xargs -J` are unknown options.
+toybox's sort has no -h either. ls stays on toybox, its -G, -@ and -O flags are missing but rarely scripted.
+
+Done so far: the nc link, shasum, defaults, plutil and top, and lspci and ip (f10d5bb59). The toybox
+applets above, perl and the rest of the list are still missing.
+
+### Pick a refresh rate and force GPU clocks
+
+- **Area:** graphics, drivers
+- **Status:** planned
+- **Where:** `pd_amdgpu_fb.c` (pdfb_mode), the amdgpu patch (device init)
+- **Owner:** nobody yet
+
+`pdfb_mode=WWWWHHHH` picks a size and takes the first listed mode of it, usually the highest refresh rate.
+Some monitors (a Samsung Odyssey G6) flicker at that rate, and on Linux needed a custom mode. Add
+`pdfb_refresh=<Hz>` to pick the listed mode of that rate, and later custom modes in a Displays pane. Also
+an `amdgpu_perf=high` boot argument that calls `amdgpu_dpm_force_performance_level(AMD_DPM_FORCED_LEVEL_HIGH)`
+after init, the same as Linux's power_dpm_force_performance_level, for checking whether a slow desktop is
+clocks: the SMU does come up on a 7800 XT (smu_13_0_10), so the card should already raise its clocks.
+
+### DNS over IPv6, and the IPv4 server going missing
+
+- **Area:** networking
+- **Status:** planned, cause found
+- **Where:** mDNSResponder's Posix build (`HAVE_IPV6`), IPConfiguration and IPMonitor
+- **Owner:** nobody yet
+
+In a QEMU VM resolv.conf once held only `nameserver fec0::3`, and nothing resolved although the network
+worked. mdnsd reads resolv.conf but is built without `HAVE_IPV6`, so it skips IPv6 servers and has none
+left. `7eef05666` on `main` makes the parser accept IPv6 servers, but it only takes effect once mdnsd is
+built with `HAVE_IPV6=1`, which upstream's Posix build does by default. That turns on all of mdnsd's IPv6
+code, IPv6 multicast for mDNS too, so it needs its own test round: a fec0::3-only resolv.conf, a boot with
+IPv6 off, and mDNS on a real network. Separately, why DHCP's 10.0.2.3 went missing that once is not
+reproduced: in later boots both servers were always there. Also add `scutil` and a lookup tool (`dig`,
+`host` or `dns-sd`) to the images, so DNS can be checked on a running system.
