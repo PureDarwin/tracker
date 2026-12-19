@@ -30,3 +30,10 @@ fix on `main` that the release waits on until it's tested, while `planned, merge
 An entry that has been worked on lists the approaches tried, under **Tried**, with what each one did
 and why it was kept or dropped. A dropped approach stays listed so nobody tries it again without
 knowing why it failed.
+
+## Where a new report goes
+
+A new bug report goes to [Maintenance Releases](releases/maintenance.md) first, not to the next
+release. It moves to a numbered release when someone takes it on, or when it blocks that release.
+A release page then lists only work someone is doing or a release is waiting on, so it stays
+small enough to finish.

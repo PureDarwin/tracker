@@ -1,6 +1,7 @@
 # Maintenance Releases
 
 Planned for a 2026.12 maintenance release, not tied to a specific one yet. Some may slip to 2027.1.
+New bug reports start here, see [Where a new report goes](../statuses.md#where-a-new-report-goes).
 
 ### XWayland
 
